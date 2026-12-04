@@ -18,6 +18,7 @@ pipeline {
             steps {
                 echo 'Building Python application...'
                 bat 'python --version'
+		bat 'python app.py'
             }
         }
 
@@ -30,8 +31,16 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deploying Python application...'
-                echo 'Deployment completed successfully!'
+		echo 'Building Docker image'
+		bat 'docker build -t myapp:latest .'
+		
+		echo 'Removing old container if it exists'
+		bat 'docker rm python-app 2>NUL || exit /b 0'
+		
+		echo 'Running Docker container'
+		bat 'docker run -d --name python-app -p 5000:5000 myapp:latest'
+
+                echo 'Docker deployment completed'
             }
         }
     }
