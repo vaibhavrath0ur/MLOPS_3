@@ -40,7 +40,7 @@ pipeline {
 		echo 'Running Docker container'
 		bat 'docker run -d --name python-app -p 5000:5000 myapp:latest'
 
-                echo 'Docker deployment completed'
+                echo 'Docker deployment completed successfully!'
             }
         }
     }
